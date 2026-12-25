@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Sales GMP — PT. Gemilang Mitra Putra</title>
+  <style>
+    :root {
+      --navy: #1d3fa3;
+      --navy-dark: #152f7c;
+      --purple: #6b3fa0;
+      --gold: #f4b400;
+      --green: #0ea56b;
+      --bg: #f3f5fa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .hidden { display: none !important; }
+
+    /* Login */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    }
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.22);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .emblem {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: grid; place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .emblem img {
+      width: 100%; height: 100%;
+      object-fit: contain; padding: 3px;
+      display: block;
+    }
+    .login-logo-hero {
+      width: 100%; max-width: 260px; height: 156px;
+      margin: 0 auto 14px;
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .login-logo-hero img {
+      max-width: 100%; max-height: 100%;
+      object-fit: contain; display: block;
+    }
+    .brand-title { font-size: 18px; font-weight: 800; margin: 0; }
+    .brand-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      height: 58px;
+      background: var(--navy);
+      color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px;
+      box-shadow: 0 2px 10px rgba(15,23,42,.15);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .topbar-brand { font-weight: 700; font-size: 15px; letter-spacing: .2px; }
+    .topbar-actions { display: flex; align-items: center; gap: 4px; position: relative; }
+    .icon-btn {
+      width: 36px; height: 36px;
+      border: 0; border-radius: 8px;
+      background: transparent; color: #fff;
+      cursor: pointer; font-size: 16px;
+      display: grid; place-items: center;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,.14); }
+
+    /* Profile dropdown */
+    .profile-dropdown {
+      position: absolute; top: 46px; right: 44px;
+      width: 260px; background: #fff; color: var(--text);
+      border-radius: 12px; box-shadow: 0 12px 32px rgba(15,23,42,.22);
+      border: 1px solid var(--border); overflow: hidden; z-index: 60;
+    }
+    .dd-head { padding: 12px 14px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 13px; }
+    .dd-item {
+      width: 100%; border: 0; background: #fff; padding: 12px 14px;
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      font-size: 14px; font-weight: 600; text-align: left;
+    }
+    .dd-item:hover { background: #f8fafc; }
+    .dd-badge {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: grid; place-items: center; color: #fff; font-size: 13px;
+    }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,.45); z-index: 70;
+    }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: 275px; max-width: 85vw;
+      background: #fff; z-index: 80;
+      box-shadow: -8px 0 28px rgba(15,23,42,.18);
+      display: flex; flex-direction: column;
+    }
+    .drawer-head {
+      padding: 16px; background: var(--navy); color: #fff;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .drawer-nav { padding: 10px; overflow-y: auto; flex: 1; }
+    .nav-item {
+      width: 100%; border: 0; background: transparent;
+      padding: 11px 12px; border-radius: 10px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; font-weight: 600; color: var(--text);
+      cursor: pointer; text-align: left; margin-bottom: 2px;
+    }
+    .nav-item:hover, .nav-item.active { background: #eef2ff; color: var(--navy); }
+    .nav-group {
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; padding: 12px 12px 6px;
+    }
+
+    /* Layout */
+    .container { max-width: 980px; margin: 0 auto; padding: 18px 14px 48px; }
+    .page-title { font-size: 22px; font-weight: 800; margin: 0 0 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15,23,42,.04);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .metric-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; margin-bottom: 12px;
+    }
+    .metric-icon { font-size: 24px; color: var(--gold); margin-bottom: 8px; }
+    .metric-label { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .4px; }
+    .metric-val { font-size: 30px; font-weight: 800; margin-top: 6px; }
+
+    /* Controls */
+    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
+      border-radius: 10px; font-size: 14px; background: #fff; margin-bottom: 12px;
+    }
+    .btn {
+      border: 0; border-radius: 10px; padding: 10px 14px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-ghost { background: #eef2ff; color: var(--navy); }
+    .row-flex { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    /* Period filter */
+    .period-bar { display: flex; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #fff; margin-bottom: 14px; }
+    .period-bar input { border: 0; margin: 0; border-radius: 0; flex: 1; }
+    .period-bar button { border: 0; background: var(--purple); color: #fff; padding: 0 18px; cursor: pointer; font-size: 16px; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #f8fafc; font-weight: 700; }
+
+    /* Profile summary */
+    .avatar-lg {
+      width: 96px; height: 96px; border-radius: 50%;
+      background: #e2e8f0; display: grid; place-items: center;
+      font-size: 36px; font-weight: 800; color: var(--navy); margin: 0 auto 12px;
+    }
+    .info-table td { padding: 8px 10px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,.55);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; z-index: 100;
+    }
+    .modal-card {
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      background: #fff; border-radius: 16px; padding: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.3);
+    }
+    .timer-box {
+      text-align: center; font-size: 32px; font-weight: 800;
+      color: var(--green); border: 2px solid var(--green);
+      border-radius: 12px; padding: 10px; margin: 10px 0 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 700; padding: 4px 10px;
+      border-radius: 999px; background: #ecfdf5; color: #065f46;
+    }
+    .sync-pill.offline { background: #fef3c7; color: #92400e; }
+    .map-link {
+      color: var(--navy); font-weight: 700; text-decoration: none;
+    }
+    .map-link:hover { text-decoration: underline; }
+    .selfie-thumb {
+      width: 54px; height: 54px; object-fit: cover;
+      border-radius: 8px; border: 1px solid var(--border);
+      display: block;
+    }
+    .selfie-preview-box {
+      width: 100%; max-width: 240px; aspect-ratio: 4/3;
+      object-fit: cover; border-radius: 10px;
+      border: 1px solid var(--border); margin: 6px 0 12px;
+      display: block; background: #0f172a;
+    }
+    .status-pill {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+    }
+    .status-pill.active { background: #ecfdf5; color: #065f46; }
+    .status-pill.inactive { background: #fef2f2; color: #991b1b; }
+    .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+    .captcha-box {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 118px; padding: 8px 14px; border-radius: 10px;
+      background: #0f172a; color: var(--gold);
+      font-family: "Courier New", monospace; font-size: 20px; font-weight: 800;
+      letter-spacing: 5px; user-select: none; border: 2px dashed #475569;
+    }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 16px;
+      border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 120;
+      max-width: 92vw; text-align: center;
+    }
+    .footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo-hero">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMTcwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjE3MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im5hdnlHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzI1NGZjNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxMDI1NjEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGRHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmQ1NGYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1NSUiIHN0b3AtY29sb3I9IiNmNGI0MDAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjYjQ3YjAwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8IS0tIFN0YXIgLS0+CiAgPHBvbHlnb24gcG9pbnRzPSIxMzAsMTAgMTM1LDIzIDE0OCwyOCAxMzUsMzMgMTMwLDQ2IDEyNSwzMyAxMTIsMjggMTI1LDIzIiBmaWxsPSJ1cmwoI2dvbGRHcmFkKSIvPgogIDwhLS0gT3V0ZXIgSGV4YWdvbiBGcmFtZSAoTmF2eSkgLS0+CiAgPHBhdGggZD0iTTEzMCAzNCBMMTgyIDY0IEwxODIgMTI0IEwxMzAgMTU0IEw3OCAxMjQgTDc4IDY0IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNuYXZ5R3JhZCkiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIElubmVyIEcgY3V0b3V0IGJhciAtLT4KICA8cGF0aCBkPSJNMTMwIDk0IEwxODIgOTQgTDE4MiAxMjQgTDEzMCAxNTQgTDExMiAxNDMgTDExMiAxMTggTDE1NiAxMTggTDE1NiAxMDggTDEzMCAxMDggWiIgZmlsbD0idXJsKCNuYXZ5R3JhZCkiLz4KICA8IS0tIEdvbGQgTSAvIFJpYmJvbiAtLT4KICA8cGF0aCBkPSJNOTggMTMyIEw5OCA2MiBMMTMwIDgyIEwxNjIgNjIgTDE2MiA5NiBMMTQ2IDk2IEwxNDYgODQgTDEzMCA5NSBMMTE0IDg0IEwxMTQgMTMyIFoiIGZpbGw9InVybCgjZ29sZEdyYWQpIi8+CiAgPCEtLSBCcmFuZCBUZXh0IC0tPgogIDx0ZXh0IHg9IjEzMCIgeT0iMTY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzEwMjU2MSIgbGV0dGVyLXNwYWNpbmc9IjAuNiI+UFQgR0VNSUxBTkcgTUlUUkEgUFVUUkE8L3RleHQ+Cjwvc3ZnPg==" alt="Logo PT. Gemilang Mitra Putra" />
+      </div>
+      <div class="brand-row" style="justify-content:center;text-align:center;">
+        <div>
+          <h1 class="brand-title">Portal Sales GMP</h1>
+          <p class="brand-sub">PT. Gemilang Mitra Putra • HQ Medan</p>
+        </div>
+      </div>
+
+      <div id="loginFormBox">
+        <label for="loginUser">Username</label>
+        <input id="loginUser" type="text" placeholder="Masukkan username" autocomplete="username" />
+        <label for="loginPass">Password</label>
+        <input id="loginPass" type="password" placeholder="Masukkan password" autocomplete="current-password" />
+        <button class="btn btn-primary" style="width:100%" onclick="handleLogin()">Masuk Portal</button>
+        <div style="margin-top:12px; display:flex; justify-content:flex-start; font-size:12px;">
+          <button class="btn-ghost btn" style="padding:6px 10px; font-size:12px;" onclick="toggleResetBox(true)">Lupa Password (Email)</button>
+        </div>
+      </div>
+
+      <div id="resetBox" class="hidden">
+        <label for="resetEmail">Email Akun Terdaftar</label>
+        <input id="resetEmail" type="email" placeholder="nama@email.com" />
+        <label for="resetNewPass">Password Baru</label>
+        <input id="resetNewPass" type="password" placeholder="Minimal 4 karakter" />
+        <div class="row-flex">
+          <button class="btn btn-primary" style="flex:1" onclick="handleResetPassword()">Simpan Password</button>
+          <button class="btn btn-ghost" onclick="toggleResetBox(false)">Batal</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP VIEW -->
+  <section id="appView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="emblem" style="width:34px;height:34px;border-radius:8px;"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMTcwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjE3MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im5hdnlHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzI1NGZjNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxMDI1NjEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGRHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmQ1NGYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1NSUiIHN0b3AtY29sb3I9IiNmNGI0MDAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjYjQ3YjAwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8IS0tIFN0YXIgLS0+CiAgPHBvbHlnb24gcG9pbnRzPSIxMzAsMTAgMTM1LDIzIDE0OCwyOCAxMzUsMzMgMTMwLDQ2IDEyNSwzMyAxMTIsMjggMTI1LDIzIiBmaWxsPSJ1cmwoI2dvbGRHcmFkKSIvPgogIDwhLS0gT3V0ZXIgSGV4YWdvbiBGcmFtZSAoTmF2eSkgLS0+CiAgPHBhdGggZD0iTTEzMCAzNCBMMTgyIDY0IEwxODIgMTI0IEwxMzAgMTU0IEw3OCAxMjQgTDc4IDY0IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNuYXZ5R3JhZCkiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIElubmVyIEcgY3V0b3V0IGJhciAtLT4KICA8cGF0aCBkPSJNMTMwIDk0IEwxODIgOTQgTDE4MiAxMjQgTDEzMCAxNTQgTDExMiAxNDMgTDExMiAxMTggTDE1NiAxMTggTDE1NiAxMDggTDEzMCAxMDggWiIgZmlsbD0idXJsKCNuYXZ5R3JhZCkiLz4KICA8IS0tIEdvbGQgTSAvIFJpYmJvbiAtLT4KICA8cGF0aCBkPSJNOTggMTMyIEw5OCA2MiBMMTMwIDgyIEwxNjIgNjIgTDE2MiA5NiBMMTQ2IDk2IEwxNDYgODQgTDEzMCA5NSBMMTE0IDg0IEwxMTQgMTMyIFoiIGZpbGw9InVybCgjZ29sZEdyYWQpIi8+CiAgPCEtLSBCcmFuZCBUZXh0IC0tPgogIDx0ZXh0IHg9IjEzMCIgeT0iMTY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzEwMjU2MSIgbGV0dGVyLXNwYWNpbmc9IjAuNiI+UFQgR0VNSUxBTkcgTUlUUkEgUFVUUkE8L3RleHQ+Cjwvc3ZnPg==" alt="Logo GMP" /></div>
+        <span class="topbar-brand">Portal Sales GMP</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" title="Cek / Rekap" onclick="openQuickModal('qr')">⛶</button>
+        <button class="icon-btn" title="Laporan / Excel" onclick="openQuickModal('report')">📄</button>
+        <button class="icon-btn" title="Klaim / Catatan" onclick="openQuickModal('claim')">💬</button>
+        <button id="topClockBtn" class="icon-btn" title="Presensi & Durasi Kerja" onclick="openAttendanceModal()">🕒</button>
+        <button id="topProfileBtn" class="icon-btn" title="Akun" onclick="toggleProfileDropdown(event)">👤</button>
+        <button id="topDrawerBtn" class="icon-btn" title="Menu" onclick="toggleDrawer(true)">☰</button>
+
+        <div id="profileDropdown" class="profile-dropdown hidden" onclick="event.stopPropagation()">
+          <div id="ddUserLabel" class="dd-head">USER [ ROLE ]</div>
+          <button class="dd-item" onclick="navigate('edit_users'); closeDropdowns();">
+            <span class="dd-badge" style="background:var(--green)">👤</span>
+            <span>Profil Pengguna</span>
+          </button>
+          <button class="dd-item" onclick="handleLogout()">
+            <span class="dd-badge" style="background:var(--gold);color:#0f172a">↪</span>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="row-flex" style="justify-content:space-between; margin-bottom:12px;">
+        <div>
+          <span id="sessionInfo" style="font-size:13px; font-weight:700; color:var(--navy);"></span>
+          <span id="driveStatusPill" class="sync-pill offline" style="margin-left:8px;">Drive: Cache Lokal</span>
+        </div>
+        <div class="row-flex">
+          <button class="btn btn-ghost" style="padding:7px 12px; font-size:12px;" onclick="syncDriveNow()">Sync Drive</button>
+          <button id="adminTopLogoutBtn" class="btn btn-danger hidden" style="padding:7px 12px; font-size:12px;" onclick="handleLogout()">Keluar</button>
+        </div>
+      </div>
+
+      <div id="pageContent"></div>
+      <div class="footer">Copyright © 2027 PT. Gemilang Mitra Putra (HQ Medan) • Portal Sales GMP</div>
+    </main>
+  </section>
+
+  <!-- DRAWER -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleDrawer(false)"></div>
+  <aside id="drawer" class="drawer hidden" onclick="event.stopPropagation()">
+    <div class="drawer-head">
+      <div>
+        <div style="font-weight:800;font-size:15px;">Menu Portal Sales</div>
+        <div id="drawerRoleHint" style="font-size:11px;opacity:.85;"></div>
+      </div>
+      <button class="icon-btn" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <nav id="drawerNav" class="drawer-nav"></nav>
+  </aside>
+
+  <!-- ATTENDANCE MODAL (ONLY ON CLOCK ICON / PRESENSI) -->
+  <div id="attendanceModal" class="modal-backdrop hidden" onclick="closeAttendanceModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="row-flex" style="justify-content:space-between; margin-bottom:8px;">
+        <h3 style="margin:0;">Presensi & Durasi Kerja</h3>
+        <button class="btn btn-ghost" style="padding:6px 10px;" onclick="closeAttendanceModal()">✕</button>
+      </div>
+      <div id="attendanceModalBody"></div>
+    </div>
+  </div>
+
+  <!-- PERMANENT DELETE CAPTCHA MODAL -->
+  <div id="deleteCaptchaModal" class="modal-backdrop hidden" onclick="closeDeleteCaptchaModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="row-flex" style="justify-content:space-between; margin-bottom:8px;">
+        <h3 style="margin:0;color:var(--danger);">Hapus Permanen Akun</h3>
+        <button class="btn btn-ghost" style="padding:6px 10px;" onclick="closeDeleteCaptchaModal()">✕</button>
+      </div>
+      <div id="deleteCaptchaBody"></div>
+    </div>
+  </div>
+
+  <!-- QUICK / PREVIEW MODAL -->
+  <div id="quickModal" class="modal-backdrop hidden" onclick="closeQuickModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="row-flex" style="justify-content:space-between; margin-bottom:8px;">
+        <h3 id="quickModalTitle" style="margin:0;">Info</h3>
+        <button class="btn btn-ghost" style="padding:6px 10px;" onclick="closeQuickModal()">✕</button>
+      </div>
+      <div id="quickModalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const DRIVE_SYNC_CONFIG = {
+      endpoint: '',
+      queueKey: 'gmp_drive_queue_v1'
+    };
+
+    const STORAGE_KEY = 'gmp_official_accounts_v1';
+    const REPORTS_KEY = 'gmp_reports_v1';
+    const ATTENDANCE_KEY = 'gmp_attendance_v1';
+    const CLAIMS_KEY = 'gmp_claims_v1';
+    const SESSION_KEY = 'gmp_session_v1';
+    const TARGETS_KEY = 'gmp_monthly_targets_v1';
+
+    const _memStore = {};
+    function safeGet(key) {
+      try { return window.localStorage.getItem(key); } catch (_) { return _memStore[key] || null; }
+    }
+    function safeSet(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (_) { _memStore[key] = val; }
+    }
+    function safeRemove(key) {
+      try { window.localStorage.removeItem(key); } catch (_) { delete _memStore[key]; }
+    }
+
+    const PRIMARY_ADMIN_ACCOUNT = {
+      username: 'agungpralubis',
+      password: 'Agung98',
+      role: 'Administrator',
+      salesType: 'ADMIN',
+      fullName: 'Agung Pradana Lubis',
+      email: 'admin@gmp.co.id',
+      channel: 'Mitra',
+      bankName: '',
+      accountHolder: '',
+      accountNumber: '',
+      status: 'Aktif'
+    };
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = safeGet(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+    function saveJson(key, val) {
+      try {
+        safeSet(key, JSON.stringify(val));
+      } catch (_) {}
+    }
+
+    let accounts = loadJson(STORAGE_KEY, []);
+    if (!Array.isArray(accounts)) accounts = [];
+    accounts = accounts.filter(a => a && a.role !== 'Administrator');
+    accounts.unshift({ ...PRIMARY_ADMIN_ACCOUNT });
+    saveJson(STORAGE_KEY, accounts);
+    let reports = loadJson(REPORTS_KEY, []);
+    let attendance = loadJson(ATTENDANCE_KEY, []);
+    if (Array.isArray(attendance)) {
+      attendance = attendance.map(a => {
+        if (!a) return a;
+        const wt = String(a.workType || '');
+        if (/dsr|minyak/i.test(wt)) {
+          return { ...a, workType: a.role || 'Sales' };
+        }
+        return a;
+      });
+      saveJson(ATTENDANCE_KEY, attendance);
+    }
+    let claims = loadJson(CLAIMS_KEY, []);
+    let monthlyTargets = loadJson(TARGETS_KEY, {});
+    let currentUser = loadJson(SESSION_KEY, null);
+    let currentRoute = 'dashboard';
+    let profileTab = 'profile';
+    let salesRecapTab = 'rekap'; // default list view like screenshot
+    let periodStart = '2026-12-19';
+    let periodEnd = '2026-12-26';
+    let reportFilterStart = '2026-12-26';
+    let reportFilterEnd = '2026-12-26';
+    let reportSearchQuery = '';
+    let reportPageSize = 100;
+    let reportCurrentPage = 1;
+    let pendingDeleteUsername = null;
+    let pendingDeleteCaptcha = '';
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function toggleResetBox(open) {
+      document.getElementById('loginFormBox').classList.toggle('hidden', open);
+      document.getElementById('resetBox').classList.toggle('hidden', !open);
+    }
+
+    function handleResetPassword() {
+      const email = document.getElementById('resetEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('resetNewPass').value.trim();
+      if (!email || pass.length < 4) return showToast('Isi email dan password minimal 4 karakter.');
+      const idx = accounts.findIndex(a => (a.email || '').toLowerCase() === email);
+      if (idx < 0) return showToast('Email tidak ditemukan.');
+      accounts[idx].password = pass;
+      saveJson(STORAGE_KEY, accounts);
+      queueDriveSync('accounts', accounts[idx], 'username');
+      showToast('Password berhasil diperbarui.');
+      toggleResetBox(false);
+    }
+
+    function handleLogin() {
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value;
+      const found = accounts.find(a => a.username.toLowerCase() === u.toLowerCase() && a.password === p);
+      if (!found) return showToast('Username atau password salah.');
+      if ((found.status || 'Aktif') !== 'Aktif') return showToast('Akun ini sudah dinonaktifkan (Resign) dan tidak dapat login.');
+      currentUser = { ...found };
+      saveJson(SESSION_KEY, currentUser);
+      currentRoute = found.role === 'Administrator' ? 'pencapaian' : 'dashboard';
+      enterApp();
+      showToast(`Selamat datang, ${found.fullName}!`);
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      safeRemove(SESSION_KEY);
+      closeDropdowns();
+      toggleDrawer(false);
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+    }
+
+    function enterApp() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+      const isAdmin = currentUser.role === 'Administrator';
+      document.getElementById('adminTopLogoutBtn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('sessionInfo').textContent = `${currentUser.fullName} (${currentUser.role})`;
+      document.getElementById('ddUserLabel').textContent = `${currentUser.fullName.toUpperCase()} [ ${currentUser.role.toUpperCase()} ]`;
+      document.getElementById('drawerRoleHint').textContent = isAdmin ? 'Pencapaian & Kelola Akun' : 'Standar All Sales GMP';
+      buildDrawer();
+      updateDrivePill();
+      renderRoute();
+    }
+
+    function buildDrawer() {
+      const nav = document.getElementById('drawerNav');
+      const isAdmin = currentUser.role === 'Administrator';
+      if (isAdmin) {
+        nav.innerHTML = `
+          <button class="nav-item ${currentRoute==='pencapaian'?'active':''}" onclick="navigate('pencapaian')">📊 Pencapaian</button>
+          <button class="nav-item ${currentRoute==='kelola_akun'?'active':''}" onclick="navigate('kelola_akun')">👥 Kelola Akun</button>
+        `;
+        return;
+      }
+
+      const isMgrPic = isManagerOrPicRole(currentUser.role);
+      const isProjTL = isProjectTL(currentUser);
+      const isBasTL = isBasicTL(currentUser);
+      const isTL = isOnlyTLRole(currentUser.role);
+      const userSalesType = normalizeSalesType(currentUser.salesType);
+
+      // Tampilkan menu report sesuai jabatan agar tidak salah input
+      const showSalesReport = isMgrPic || isBasTL || (currentUser.role === 'Sales' && userSalesType === 'SALES');
+      const showSpgReport = isMgrPic || isProjTL || (currentUser.role === 'Sales' && userSalesType === 'SPG_SPB');
+
+      nav.innerHTML = `
+        <button class="nav-item ${currentRoute==='dashboard'?'active':''}" onclick="navigate('dashboard')">🏠 Dashboard</button>
+        ${showSalesReport ? `<button class="nav-item ${currentRoute==='sales_report'?'active':''}" onclick="navigate('sales_report')">📝 Sales Report</button>` : ''}
+        ${showSpgReport ? `<button class="nav-item ${currentRoute==='sales_voucher'?'active':''}" onclick="navigate('sales_voucher')">🎟️ SPG/SPB Report</button>` : ''}
+        <button class="nav-item ${currentRoute==='report_claim'?'active':''}" onclick="navigate('report_claim')">📌 Report Claim</button>
+        <button class="nav-item ${currentRoute==='presensi'?'active':''}" onclick="navigate('presensi')">🪪 Presensi</button>
+        ${isTL ? `<button class="nav-item ${currentRoute==='tl_status_sales'?'active':''}" onclick="navigate('tl_status_sales')">👥 Status Sales / SPG</button>` : ''}
+        <div class="nav-group">Laporan</div>
+        <button class="nav-item ${currentRoute==='lap_eligible'?'active':''}" onclick="navigate('lap_eligible')">✅ Lap. Eligible</button>
+      `;
+    }
+
+    function navigate(route) {
+      currentRoute = route;
+      toggleDrawer(false);
+      closeDropdowns();
+      buildDrawer();
+      renderRoute();
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('drawer').classList.toggle('hidden', !open);
+      document.getElementById('drawerBackdrop').classList.toggle('hidden', !open);
+    }
+
+    function toggleProfileDropdown(e) {
+      e.stopPropagation();
+      document.getElementById('profileDropdown').classList.toggle('hidden');
+    }
+    function closeDropdowns() {
+      document.getElementById('profileDropdown').classList.add('hidden');
+    }
+    document.addEventListener('click', closeDropdowns);
+
+    function autoCheckoutExpiredAttendance() {
+      if (!Array.isArray(attendance) || !attendance.length) return false;
+      const now = new Date();
+      const todayStr = now.toISOString().slice(0, 10);
+      const nowTime = now.toTimeString().slice(0, 8);
+      let changed = false;
+
+      attendance.forEach(a => {
+        if (!a || a.checkOut) return;
+        // Jika tanggal presensi sudah lewat hari ini, atau sudah >= 23:59 di hari yang sama -> otomatis pulang 23:59:00
+        if ((a.date && a.date < todayStr) || (a.date === todayStr && nowTime >= '23:59:00')) {
+          a.checkOut = '23:59:00';
+          a.autoCheckOut = true;
+          const endTs = new Date(`${a.date}T23:59:00`).getTime();
+          if (!isNaN(endTs) && a.checkInTs) {
+            a.durationSec = Math.max(0, Math.floor((endTs - a.checkInTs) / 1000));
+          }
+          changed = true;
+        }
+      });
+
+      if (changed) {
+        saveJson(ATTENDANCE_KEY, attendance);
+      }
+      return changed;
+    }
+
+    function getActiveAttendance(username) {
+      autoCheckoutExpiredAttendance();
+      return attendance.find(a => a.username === username && !a.checkOut) || null;
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = String(Math.floor(s / 3600)).padStart(2, '0');
+      const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      const r = String(s % 60).padStart(2, '0');
+      return `${h}:${m}:${r}`;
+    }
+
+    function formatGeoLink(lat, lng, accuracy) {
+      if (!lat || !lng) return '-';
+      const acc = accuracy ? ` (±${accuracy}m)` : '';
+      return `<a class="map-link" href="https://maps.google.com/?q=${encodeURIComponent(lat + ',' + lng)}" target="_blank" rel="noopener">${lat}, ${lng}${acc}</a>`;
+    }
+
+    function isManagerOrPicRole(role) {
+      return role === 'Manager' || role === 'PIC';
+    }
+    function isOnlyTLRole(role) {
+      return role === 'Team Leader' || role === 'Team Leader (Project)' || role === 'Team Leader Basic';
+    }
+    function isTeamLeaderRole(role) {
+      return isOnlyTLRole(role) || isManagerOrPicRole(role);
+    }
+    function isProjectTL(user) {
+      return user && user.role === 'Team Leader (Project)';
+    }
+    function isBasicTL(user) {
+      return user && (user.role === 'Team Leader Basic' || user.role === 'Team Leader');
+    }
+    function sanitizeWorkType(workType, role) {
+      const wt = String(workType || '').trim();
+      if (!wt || /dsr|minyak/i.test(wt)) {
+        return role || 'Sales';
+      }
+      return wt;
+    }
+    function getRoleWorkType(user) {
+      if (!user) return 'Sales';
+      if (user.role === 'Manager') return 'Manager';
+      if (user.role === 'PIC') return 'PIC';
+      if (user.role === 'Team Leader (Project)') return 'Team Leader (Project)';
+      if (user.role === 'Team Leader Basic' || user.role === 'Team Leader') return 'Team Leader Basic';
+      if (user.role === 'Administrator') return 'Administrator';
+      return formatSalesTypeLabel(user.salesType);
+    }
+    function normalizeSalesType(st) {
+      if (st === 'VOUCHER' || st === 'SPG_SPB') return 'SPG_SPB';
+      if (st === 'GIMMICK' || st === 'SALES') return 'SALES';
+      return st || 'SALES';
+    }
+    function formatSalesTypeLabel(st) {
+      const n = normalizeSalesType(st);
+      if (n === 'SPG_SPB') return 'SPG / SPB (Project)';
+      if (n === 'SALES') return 'Sales';
+      return st || '-';
+    }
+
+    function getGeoLocationRequired() {
+      return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) {
+          return reject(new Error('Browser ini tidak mendukung GPS / Geolocation.'));
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            resolve({
+              lat: pos.coords.latitude.toFixed(6),
+              lng: pos.coords.longitude.toFixed(6),
+              accuracy: Math.round(pos.coords.accuracy),
+              geoStatus: 'OK'
+            });
+          },
+          (err) => {
+            if (err.code === 1) {
+              return reject(new Error('Absen ditolak: izin lokasi browser diblokir. Aktifkan izin lokasi lalu coba lagi.'));
+            }
+            if (err.code === 2) {
+              return reject(new Error('Absen ditolak: GPS tidak aktif atau sinyal lokasi tidak tersedia.'));
+            }
+            return reject(new Error('Absen ditolak: waktu pengambilan lokasi habis (timeout). Pastikan GPS aktif.'));
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+        );
+      });
+    }
+
+    const SELFIE_LOW_CONFIG = {
+      maxDimension: 480,
+      quality: 0.55,
+      mimeType: 'image/jpeg'
+    };
+
+    function compressImageLow(file, cfg = SELFIE_LOW_CONFIG) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca foto selfie.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Gagal memuat gambar selfie.'));
+          img.onload = () => {
+            let w = img.naturalWidth || img.width || 1;
+            let h = img.naturalHeight || img.height || 1;
+            const maxDim = cfg.maxDimension;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return resolve({ name: file.name, dataUrl: reader.result });
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL(cfg.mimeType, cfg.quality);
+            const baseName = (file.name || 'selfie').replace(/\.[^.]+$/, '');
+            resolve({ name: `${baseName}_low.jpg`, dataUrl });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readSelfieInput(inputId) {
+      return new Promise((resolve, reject) => {
+        const inp = document.getElementById(inputId);
+        const f = inp && inp.files && inp.files[0];
+        if (!f) return reject(new Error('Wajib pilih / ambil foto selfie terlebih dahulu.'));
+        if (!/^image\//i.test(f.type || '')) return reject(new Error('File selfie harus berupa gambar (JPG/PNG).'));
+        if (f.size > 8 * 1024 * 1024) return reject(new Error('Ukuran foto selfie maksimal 8 MB sebelum kompresi.'));
+        compressImageLow(f).then(resolve).catch(reject);
+      });
+    }
+
+    function previewSelfieInput(inputId, previewId) {
+      const inp = document.getElementById(inputId);
+      const img = document.getElementById(previewId);
+      const f = inp && inp.files && inp.files[0];
+      if (!img) return;
+      if (!f) {
+        img.src = '';
+        img.classList.add('hidden');
+        return;
+      }
+      compressImageLow(f).then(res => {
+        img.src = res.dataUrl;
+        img.classList.remove('hidden');
+      }).catch(() => {});
+    }
+
+    function renderSelfieField(inputId, previewId, labelText = 'WAJIB TERLIHAT WAJAH DAN SAAT BERADA DI VENUE') {
+      return `
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;">
+          <label for="${inputId}" style="margin-bottom:6px;line-height:1.4;">${labelText}</label>
+          <input id="${inputId}" type="file" accept="image/*" capture="user" style="margin-bottom:6px;" onchange="previewSelfieInput('${inputId}','${previewId}')" />
+          <img id="${previewId}" class="selfie-preview-box hidden" alt="Preview Selfie" />
+        </div>
+      `;
+    }
+
+    function openAttendanceModal() {
+      closeDropdowns();
+      if (currentUser.role === 'Administrator') {
+        return showToast('Administrator fokus pada Pencapaian & Kelola Akun.');
+      }
+      const active = getActiveAttendance(currentUser.username);
+      const body = document.getElementById('attendanceModalBody');
+      if (!active) {
+        let tlGateNote = '';
+        if (isOnlyTLRole(currentUser.role)) {
+          const todayStr = new Date().toISOString().slice(0, 10);
+          const scopedUsernames = getScopedUsernamesForTL(currentUser);
+          const subCount = attendance.filter(a => a && a.date === todayStr && scopedUsernames.includes(a.username)).length;
+          const labelTim = isProjectTL(currentUser) ? 'SPG/SPB' : 'Sales';
+          tlGateNote = `<div style="background:${subCount>0?'#ecfdf5':'#fef2f2'};color:${subCount>0?'#065f46':'#991b1b'};padding:8px 10px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:10px;">
+            Status Bawahan (${labelTim}) Hari Ini: ${subCount > 0 ? `${subCount} sudah absen (TL boleh absen)` : `0 absen — TL belum bisa absen`}
+          </div>`;
+        }
+        body.innerHTML = `
+          ${tlGateNote}
+          <p style="font-size:13px;color:var(--muted);">Belum ada presensi aktif hari ini. <b>GPS wajib aktif</b> dan <b>wajib selfie</b> untuk Check In.</p>
+          <label for="modalWorkType">Jenis Role / Jabatan</label>
+          <input id="modalWorkType" type="text" value="${getRoleWorkType(currentUser)}" readonly style="background:#f8fafc;font-weight:700;color:var(--navy);" />
+          ${renderSelfieField('checkInSelfieModal', 'checkInSelfiePreviewModal')}
+          <button id="checkInBtn" class="btn btn-primary" style="width:100%" onclick="checkInAttendance('checkInSelfieModal')">Check In Presensi (Wajib GPS & Selfie)</button>
+        `;
+      } else {
+        const elapsed = Math.floor((Date.now() - active.checkInTs) / 1000);
+        const canCheckout = elapsed >= 4 * 3600;
+        body.innerHTML = `
+          <div id="modalLiveTimer" class="timer-box">${formatDuration(elapsed)}</div>
+          <table class="info-table" style="margin-bottom:12px;">
+            <tr><td>Tanggal Presensi</td><td>: ${active.date}</td></tr>
+            <tr><td>Jam Presensi</td><td>: ${active.checkInTime}</td></tr>
+            <tr><td>Area Presensi</td><td>: ${active.area || 'MEDAN'}</td></tr>
+            <tr><td>Lokasi GPS</td><td>: ${formatGeoLink(active.lat, active.lng, active.accuracy)}</td></tr>
+            <tr><td>Keterangan</td><td>: Hadir</td></tr>
+            <tr><td>Role / Jabatan</td><td>: ${sanitizeWorkType(active.workType, active.role) || getRoleWorkType(currentUser)}</td></tr>
+          </table>
+          ${renderSelfieField('checkOutSelfieModal', 'checkOutSelfiePreviewModal')}
+          <button class="btn btn-gold" style="width:100%" ${canCheckout ? '' : 'disabled'} onclick="checkOutAttendance('${active.id}','checkOutSelfieModal')">
+            ${canCheckout ? 'PRESENSI KELUAR (Wajib Selfie)' : 'PRESENSI KELUAR (Min. 4 Jam)'}
+          </button>
+        `;
+      }
+      document.getElementById('attendanceModal').classList.remove('hidden');
+    }
+
+    function closeAttendanceModal() {
+      document.getElementById('attendanceModal').classList.add('hidden');
+    }
+
+    async function checkInAttendance(selfieInputId = 'checkInSelfieModal') {
+      if (isOnlyTLRole(currentUser.role)) {
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const scopedUsernames = getScopedUsernamesForTL(currentUser);
+        const activeSubAtt = attendance.filter(a =>
+          a &&
+          a.date === todayStr &&
+          scopedUsernames.includes(a.username) &&
+          !a.checkOut
+        );
+        const anySubAttToday = attendance.filter(a =>
+          a &&
+          a.date === todayStr &&
+          scopedUsernames.includes(a.username)
+        );
+        if (activeSubAtt.length === 0 && anySubAttToday.length === 0) {
+          const labelTim = isProjectTL(currentUser) ? 'SPG/SPB' : 'Sales';
+          return showToast(`Absen TL ditolak: belum ada ${labelTim} bawahan yang absen masuk hari ini.`);
+        }
+      }
+
+      const workType = getRoleWorkType(currentUser);
+      const btn = document.getElementById('checkInBtn');
+      let selfie;
+      try {
+        selfie = await readSelfieInput(selfieInputId);
+      } catch (err) {
+        return showToast(err.message);
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Mengambil lokasi GPS...';
+      }
+
+      let geo;
+      try {
+        geo = await getGeoLocationRequired();
+      } catch (err) {
+        showToast(err.message);
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Check In Presensi (Wajib GPS & Selfie)';
+        }
+        return;
+      }
+
+      const now = new Date();
+      const rec = {
+        id: 'ATT-' + Date.now(),
+        username: currentUser.username,
+        fullName: currentUser.fullName,
+        role: currentUser.role,
+        date: now.toISOString().slice(0, 10),
+        checkInTime: now.toTimeString().slice(0, 8),
+        checkInTs: now.getTime(),
+        checkInSelfieName: selfie.name,
+        checkInSelfieData: selfie.dataUrl,
+        checkOut: '',
+        checkOutSelfieName: '',
+        checkOutSelfieData: '',
+        area: 'MEDAN',
+        lat: geo.lat,
+        lng: geo.lng,
+        accuracy: geo.accuracy,
+        geoStatus: geo.geoStatus,
+        status: 'Hadir',
+        workType
+      };
+      attendance.unshift(rec);
+      saveJson(ATTENDANCE_KEY, attendance);
+      queueDriveSync('attendance', rec, 'id');
+      showToast(`Presensi masuk tercatat (${geo.lat}, ${geo.lng}).`);
+      openAttendanceModal();
+      if (currentRoute === 'presensi') renderRoute();
+    }
+
+    async function checkOutAttendance(id, selfieInputId = 'checkOutSelfieModal') {
+      const idx = attendance.findIndex(a => a.id === id);
+      if (idx < 0) return;
+      const elapsed = Math.floor((Date.now() - attendance[idx].checkInTs) / 1000);
+      if (elapsed < 4 * 3600) return showToast('Minimal durasi kerja 4 jam untuk Presensi Keluar.');
+
+      let selfie;
+      try {
+        selfie = await readSelfieInput(selfieInputId);
+      } catch (err) {
+        return showToast(err.message);
+      }
+
+      try {
+        const geo = await getGeoLocationRequired();
+        attendance[idx].outLat = geo.lat;
+        attendance[idx].outLng = geo.lng;
+        attendance[idx].outAccuracy = geo.accuracy;
+      } catch (err) {
+        return showToast(err.message);
+      }
+
+      attendance[idx].checkOut = new Date().toTimeString().slice(0, 8);
+      attendance[idx].checkOutSelfieName = selfie.name;
+      attendance[idx].checkOutSelfieData = selfie.dataUrl;
+      attendance[idx].durationSec = elapsed;
+      saveJson(ATTENDANCE_KEY, attendance);
+      queueDriveSync('attendance', attendance[idx], 'id');
+      showToast('Presensi keluar berhasil.');
+      closeAttendanceModal();
+      if (currentRoute === 'presensi') renderRoute();
+    }
+
+    function openQuickModal(kind) {
+      const title = document.getElementById('quickModalTitle');
+      const body = document.getElementById('quickModalBody');
+      if (kind === 'qr') {
+        title.textContent = 'Ringkasan Akun & Akses';
+        body.innerHTML = `<p><b>Nama:</b> ${currentUser.fullName}</p><p><b>Role:</b> ${currentUser.role}</p><p><b>Channel:</b> ${currentUser.channel || 'Mitra'}</p>`;
+      } else if (kind === 'report') {
+        title.textContent = 'Ekspor Data Report (CSV/Excel)';
+        body.innerHTML = `<p style="font-size:13px;color:var(--muted);">Unduh data laporan sesuai hak akses jabatan Anda.</p><button class="btn btn-primary" onclick="exportReportsCsv()">Download CSV / Excel</button>`;
+      } else {
+        title.textContent = 'Pintasan Report Claim';
+        body.innerHTML = `<p style="font-size:13px;color:var(--muted);">Total klaim tercatat: <b>${claims.length}</b></p><button class="btn btn-ghost" onclick="closeQuickModal(); navigate('report_claim');">Buka Report Claim</button>`;
+      }
+      document.getElementById('quickModal').classList.remove('hidden');
+    }
+    function closeQuickModal() {
+      document.getElementById('quickModal').classList.add('hidden');
+    }
+
+    function renderRoute() {
+      const el = document.getElementById('pageContent');
+      if (currentRoute === 'pencapaian') return renderPencapaian(el);
+      if (currentRoute === 'kelola_akun') return renderKelolaAkun(el);
+      if (currentRoute === 'edit_users') return renderEditUsers(el);
+      if (currentRoute === 'presensi') return renderPresensiPage(el);
+      if (currentRoute === 'sales_report') return renderReportPage(el, 'SALES', 'Sales Report');
+      if (currentRoute === 'sales_voucher') return renderReportPage(el, 'SPG_SPB', 'SPG/SPB Report');
+      if (currentRoute === 'report_claim') return renderClaimPage(el);
+      if (currentRoute === 'lap_eligible') return renderEligiblePage(el);
+      if (currentRoute === 'tl_status_sales') return renderTlStatusSales(el);
+      return renderDashboard(el);
+    }
+
+    function getSubordinateAccounts(user) {
+      if (!user) return [];
+      // Manager & PIC melihat All perform Team Leader
+      if (isManagerOrPicRole(user.role)) {
+        return accounts.filter(a => isOnlyTLRole(a.role));
+      }
+      if (user.role === 'Administrator') {
+        return accounts.filter(a => a.role !== 'Administrator' && a.username !== user.username);
+      }
+      // Team Leader (Project) hanya SPG/SPB, Team Leader Basic hanya Sales
+      const targetType = isProjectTL(user) ? 'SPG_SPB' : 'SALES';
+      return accounts.filter(a => a.role === 'Sales' && normalizeSalesType(a.salesType) === targetType);
+    }
+
+    function getScopedUsernamesForTL(user) {
+      return getSubordinateAccounts(user).map(a => a.username);
+    }
+
+    function getVisibleReportsForUser(user) {
+      if (!user) return [];
+      if (user.role === 'Administrator' || isManagerOrPicRole(user.role)) return reports;
+      if (isOnlyTLRole(user.role)) {
+        const targetType = isProjectTL(user) ? 'SPG_SPB' : 'SALES';
+        return reports.filter(r => normalizeSalesType(r.type) === targetType);
+      }
+      // Sales / SPG hanya bisa melihat sesama jabatan di report
+      const userType = normalizeSalesType(user.salesType);
+      return reports.filter(r => normalizeSalesType(r.type) === userType);
+    }
+
+    function getMonthKeyFromPeriod() {
+      return (periodStart || new Date().toISOString().slice(0, 10)).slice(0, 7);
+    }
+
+    function getTargetKey(monthKey, scopeUsername) {
+      return `${monthKey}::${scopeUsername || 'TEAM'}`;
+    }
+
+    function saveMonthlyTarget() {
+      if (!currentUser || (!isManagerOrPicRole(currentUser.role) && currentUser.role !== 'Administrator')) {
+        return showToast('Akses ditolak: hanya Manager dan PIC yang dapat menentukan target.');
+      }
+      const monthVal = (document.getElementById('targetMonthInput').value || getMonthKeyFromPeriod()).slice(0, 7);
+      const scopeEl = document.getElementById('targetScopeSelect');
+      const scopeVal = scopeEl ? scopeEl.value : 'TL_BASIC';
+      const numVal = Math.max(0, parseInt(document.getElementById('targetAmountInput').value || '0', 10) || 0);
+      monthlyTargets[getTargetKey(monthVal, scopeVal)] = numVal;
+      saveJson(TARGETS_KEY, monthlyTargets);
+      const labelMap = { TL_BASIC: 'Team Leader Basic (Sales)', TL_PROJECT: 'Team Leader (Project) (SPG/SPB)' };
+      showToast(`Target ${labelMap[scopeVal] || scopeVal} (${monthVal}) disimpan: ${numVal}.`);
+      renderRoute();
+    }
+
+    function renderDashboard(el) {
+      const visibleReports = getVisibleReportsForUser(currentUser);
+      const eligible = visibleReports.filter(r => r.status === 'Eligible').length;
+      const notEligible = visibleReports.filter(r => r.status === 'Not Eligible').length;
+      const notFound = visibleReports.filter(r => r.status === 'Not Found').length;
+
+      const monthKey = getMonthKeyFromPeriod();
+      const monthReports = visibleReports.filter(r => (r.date || '').startsWith(monthKey));
+      const achievedMonth = monthReports.length;
+
+      const isMgrPic = isManagerOrPicRole(currentUser.role);
+      const isTL = isOnlyTLRole(currentUser.role);
+      const subordinates = getSubordinateAccounts(currentUser);
+
+      // Target terpisah: TL Basic (Sales) vs TL Project (SPG/SPB) — bukan secara All
+      const targetBasic = Number(monthlyTargets[getTargetKey(monthKey, 'TL_BASIC')] ?? 0);
+      const targetProject = Number(monthlyTargets[getTargetKey(monthKey, 'TL_PROJECT')] ?? 0);
+      const achievedBasic = reports.filter(r => normalizeSalesType(r.type) === 'SALES' && (r.date || '').startsWith(monthKey)).length;
+      const achievedProject = reports.filter(r => normalizeSalesType(r.type) === 'SPG_SPB' && (r.date || '').startsWith(monthKey)).length;
+      const remBasic = Math.max(0, targetBasic - achievedBasic);
+      const remProject = Math.max(0, targetProject - achievedProject);
+
+      const isUserProjectSide = isProjectTL(currentUser) || (currentUser.role === 'Sales' && normalizeSalesType(currentUser.salesType) === 'SPG_SPB');
+      const targetVal = isUserProjectSide ? targetProject : targetBasic;
+      const achievedSide = isUserProjectSide ? achievedProject : achievedBasic;
+      const remainingVal = Math.max(0, targetVal - achievedSide);
+
+      // Hanya Manager & PIC (serta Administrator) yang bisa menentukan target; TL, Sales, SPG/SPB tidak bisa
+      const canSetTarget = isMgrPic || currentUser.role === 'Administrator';
+
+      const tableTitle = isMgrPic
+        ? `Review All Perform Team Leader (${monthKey})`
+        : (isProjectTL(currentUser)
+          ? `Kinerja & Aktivitas SPG/SPB (${monthKey})`
+          : `Kinerja & Aktivitas Sales (${monthKey})`);
+
+      const subRowsHtml = (isMgrPic || isTL) ? `
+        <div class="card">
+          <h3 style="margin-top:0;">${tableTitle}</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${isMgrPic ? 'Nama Team Leader (TL)' : (isProjectTL(currentUser) ? 'Nama SPG/SPB' : 'Nama Sales')}</th>
+                  <th>Role / Tipe</th>
+                  <th>${isMgrPic ? 'Laporan Tim (Bulan)' : 'Laporan (Bulan)'}</th>
+                  <th>Eligible</th>
+                  <th>${isMgrPic ? 'Presensi TL (Hari)' : 'Presensi (Hari)'}</th>
+                  <th>Target Bulanan & Sisa</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${subordinates.map(sub => {
+                  const subRepMonth = isOnlyTLRole(sub.role)
+                    ? reports.filter(r => normalizeSalesType(r.type) === (isProjectTL(sub) ? 'SPG_SPB' : 'SALES') && (r.date || '').startsWith(monthKey))
+                    : reports.filter(r => r.salesUsername === sub.username && (r.date || '').startsWith(monthKey));
+                  const subElig = subRepMonth.filter(r => r.status === 'Eligible').length;
+                  const subAtt = attendance.filter(a => a.username === sub.username && (a.date || '').startsWith(monthKey)).length;
+                  const subTarget = Number(monthlyTargets[getTargetKey(monthKey, sub.username)] ?? 0);
+                  const subRem = Math.max(0, subTarget - subRepMonth.length);
+                  return `<tr>
+                    <td><b>${sub.fullName}</b> <small style="color:var(--muted)">(${sub.username})</small></td>
+                    <td>${sub.role} • ${formatSalesTypeLabel(sub.salesType)}</td>
+                    <td>${subRepMonth.length}</td>
+                    <td>${subElig}</td>
+                    <td>${subAtt}</td>
+                    <td>${subTarget > 0 ? `Target: <b>${subTarget}</b> | <span style="color:var(--navy);font-weight:700;">Sisa: ${subRem}</span>` : '<span style="color:var(--muted)">Belum diset</span>'}</td>
+                  </tr>`;
+                }).join('') || `<tr><td colspan="6">${isMgrPic ? 'Belum ada data Team Leader.' : 'Belum ada data tim.'}</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ` : '';
+
+      el.innerHTML = `
+        <h2 class="page-title">Dashboard</h2>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:6px;">Periode Laporan (Skema 1 Bulan: ${monthKey})</div>
+        <div class="period-bar">
+          <input type="date" value="${periodStart}" onchange="periodStart=this.value" />
+          <input type="date" value="${periodEnd}" onchange="periodEnd=this.value" />
+          <button onclick="renderRoute()">🔍</button>
+        </div>
+
+        <div class="card">
+          ${canSetTarget ? `
+            <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px;">TARGET BULANAN PER DIVISI (${monthKey}) — DITENTUKAN MANAGER / PIC</div>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;">
+                <div style="font-size:12px;font-weight:700;color:var(--navy);">Team Leader Basic (Sales)</div>
+                <div style="font-size:20px;font-weight:800;margin-top:4px;">Target: ${targetBasic} &nbsp;|&nbsp; <span style="color:var(--green);">Sisa: ${remBasic}</span></div>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px;">Tercapai bulan ini: <b>${achievedBasic}</b> laporan</div>
+              </div>
+              <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;">
+                <div style="font-size:12px;font-weight:700;color:var(--purple);">Team Leader (Project) (SPG/SPB)</div>
+                <div style="font-size:20px;font-weight:800;margin-top:4px;">Target: ${targetProject} &nbsp;|&nbsp; <span style="color:var(--green);">Sisa: ${remProject}</span></div>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px;">Tercapai bulan ini: <b>${achievedProject}</b> laporan</div>
+              </div>
+            </div>
+            <div class="row-flex" style="align-items:flex-end;">
+              <div>
+                <label style="margin-bottom:2px;">Bulan</label>
+                <input id="targetMonthInput" type="month" value="${monthKey}" style="width:145px;margin-bottom:0;" />
+              </div>
+              <div>
+                <label style="margin-bottom:2px;">Divisi / Team Leader</label>
+                <select id="targetScopeSelect" style="width:230px;margin-bottom:0;">
+                  <option value="TL_BASIC">Team Leader Basic (Sales)</option>
+                  <option value="TL_PROJECT">Team Leader (Project) (SPG/SPB)</option>
+                  ${subordinates.map(s => `<option value="${s.username}">${s.fullName} (${s.role})</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label style="margin-bottom:2px;">Target</label>
+                <input id="targetAmountInput" type="number" min="0" value="0" style="width:105px;margin-bottom:0;" />
+              </div>
+              <button class="btn btn-primary" onclick="saveMonthlyTarget()">Set Target</button>
+            </div>
+          ` : `
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--muted);">TARGET BULANAN ${isUserProjectSide ? 'TEAM LEADER (PROJECT) / SPG-SPB' : 'TEAM LEADER BASIC / SALES'} (${monthKey})</div>
+              <div style="font-size:22px;font-weight:800;color:var(--navy);margin-top:4px;">
+                Target: ${targetVal} &nbsp;|&nbsp; <span style="color:var(--green);">Sisa: ${remainingVal}</span>
+              </div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Tercapai bulan ini: <b>${achievedSide}</b> laporan</div>
+            </div>
+          `}
+        </div>
+
+        <div class="metric-card"><div class="metric-icon">📅</div><div class="metric-label">ALL PERFORMANCE</div><div class="metric-val">${visibleReports.length}</div></div>
+        <div class="metric-card"><div class="metric-icon">📅</div><div class="metric-label">NOT FOUND</div><div class="metric-val">${notFound}</div></div>
+        <div class="metric-card"><div class="metric-icon">📘</div><div class="metric-label">ELIGIBLE</div><div class="metric-val">${eligible}</div></div>
+        <div class="metric-card"><div class="metric-icon">📦</div><div class="metric-label">NOT ELIGIBLE</div><div class="metric-val">${notEligible}</div></div>
+        ${subRowsHtml}
+      `;
+    }
+
+    function renderPresensiPage(el) {
+      const active = getActiveAttendance(currentUser.username);
+      const rows = isManagerOrPicRole(currentUser.role)
+        ? attendance.filter(a => a.role === 'PIC' || isOnlyTLRole(a.role))
+        : (isOnlyTLRole(currentUser.role)
+          ? attendance.filter(a => getScopedUsernamesForTL(currentUser).includes(a.username))
+          : attendance.filter(a => a.username === currentUser.username));
+
+      el.innerHTML = `
+        <h2 class="page-title">Presensi</h2>
+        <div class="card">
+          ${active ? `
+            <div id="pageLiveTimer" class="timer-box">${formatDuration(Math.floor((Date.now()-active.checkInTs)/1000))}</div>
+            <table class="info-table" style="margin-bottom:12px;">
+              <tr><td>Tanggal Presensi</td><td>: ${active.date}</td></tr>
+              <tr><td>Jam Presensi</td><td>: ${active.checkInTime}</td></tr>
+              <tr><td>Area Presensi</td><td>: ${active.area || 'MEDAN'}</td></tr>
+              <tr><td>Lokasi GPS</td><td>: ${formatGeoLink(active.lat, active.lng, active.accuracy)}</td></tr>
+              <tr><td>Keterangan</td><td>: Hadir</td></tr>
+              <tr><td>Role / Jabatan</td><td>: ${sanitizeWorkType(active.workType, active.role) || getRoleWorkType(currentUser)}</td></tr>
+            </table>
+            ${renderSelfieField('checkOutSelfiePage', 'checkOutSelfiePreviewPage')}
+            <button class="btn btn-gold" style="width:100%" onclick="checkOutAttendance('${active.id}','checkOutSelfiePage')">PRESENSI KELUAR (Wajib Selfie)</button>
+          ` : `
+            <p style="color:var(--muted);font-size:13px;">Check In <b>wajib GPS aktif</b> dan <b>wajib selfie</b> (terlihat wajah dan saat berada di venue).</p>
+            <label for="pageWorkType">Jenis Role / Jabatan</label>
+            <input id="pageWorkType" type="text" value="${getRoleWorkType(currentUser)}" readonly style="background:#f8fafc;font-weight:700;color:var(--navy);" />
+            ${renderSelfieField('checkInSelfiePage', 'checkInSelfiePreviewPage')}
+            <button id="checkInBtn" class="btn btn-primary" style="width:100%" onclick="checkInAttendance('checkInSelfiePage')">Check In Presensi (Wajib GPS & Selfie)</button>
+          `}
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Dashboard / Presensi Sales</h3>
+          <input id="attSearch" placeholder="Search..." oninput="filterAttendanceTable()" />
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tanggal</th><th>Sales</th><th>Jam Masuk</th><th>Selfie In</th><th>Jam Keluar</th><th>Selfie Out</th><th>Area</th><th>Lokasi GPS</th><th>Role / Jabatan</th></tr></thead>
+              <tbody id="attTbody">
+                ${rows.map(r => `<tr>
+                  <td>${r.date}</td>
+                  <td>${r.fullName || r.username}</td>
+                  <td>${r.checkInTime}</td>
+                  <td>${r.checkInSelfieData ? `<img class="selfie-thumb" src="${r.checkInSelfieData}" alt="Selfie In" />` : '-'}</td>
+                  <td>${r.checkOut ? `${r.checkOut}${r.autoCheckOut ? ' <small style="color:var(--muted)">(Auto)</small>' : ''}` : '-'}</td>
+                  <td>${r.checkOutSelfieData ? `<img class="selfie-thumb" src="${r.checkOutSelfieData}" alt="Selfie Out" />` : '-'}</td>
+                  <td>${r.area}</td>
+                  <td>${formatGeoLink(r.lat, r.lng, r.accuracy)}</td>
+                  <td>${sanitizeWorkType(r.workType, r.role)}</td>
+                </tr>`).join('') || '<tr><td colspan="9">Belum ada data.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function filterAttendanceTable() {
+      const q = (document.getElementById('attSearch').value || '').toLowerCase();
+      document.querySelectorAll('#attTbody tr').forEach(tr => {
+        tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+
+    function readFileLimited(input) {
+      return new Promise((resolve, reject) => {
+        const f = input && input.files && input.files[0];
+        if (!f) return resolve({ name: '', dataUrl: '', size: 0 });
+        if (f.size > 2 * 1024 * 1024) return reject(new Error('Maksimal ukuran file 2 MB.'));
+        const reader = new FileReader();
+        reader.onload = () => resolve({ name: f.name, dataUrl: reader.result, size: f.size });
+        reader.onerror = reject;
+        reader.readAsDataURL(f);
+      });
+    }
+
+    function renderReportPage(el, type, title) {
+      const isMgrPic = isManagerOrPicRole(currentUser.role);
+      const isTL = isOnlyTLRole(currentUser.role);
+      const userSalesType = normalizeSalesType(currentUser.salesType);
+
+      // Cek hak akses lihat halaman report
+      const canViewThisType =
+        isMgrPic ||
+        currentUser.role === 'Administrator' ||
+        (isProjectTL(currentUser) && type === 'SPG_SPB') ||
+        (isBasicTL(currentUser) && type === 'SALES') ||
+        (currentUser.role === 'Sales' && userSalesType === type);
+
+      if (!canViewThisType) {
+        el.innerHTML = `
+          <h2 class="page-title">${title}</h2>
+          <div class="card">
+            <p style="color:var(--danger);font-weight:700;margin:0;">Akses dibatasi.</p>
+            <p style="color:var(--muted);font-size:13px;margin:6px 0 0;">
+              Anda hanya dapat melihat laporan sesuai jabatan Anda.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const canSubmit = currentUser.role === 'Sales' && userSalesType === type;
+
+      // View: Input Data Report (sesuai tampilan form dengan Cancel & Save)
+      if (salesRecapTab === 'form' && canSubmit) {
+        el.innerHTML = `
+          <h2 class="page-title" style="margin-bottom:4px;">${title}</h2>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">
+            <a href="javascript:void(0)" onclick="navigate('dashboard')" style="color:var(--navy);text-decoration:underline;">Dashboard</a> / Input Data Report
+          </div>
+          <div class="card">
+            <label for="repCustName">Nama Nasabah</label>
+            <input id="repCustName" type="text" placeholder="Nama lengkap nasabah" />
+            <label for="repAcctNum">No. Rekening</label>
+            <input id="repAcctNum" type="text" placeholder="Nomor rekening nasabah" />
+            <label for="repProfilePhoto">Profil Nasabah (Foto, maks. 2 MB)</label>
+            <input id="repProfilePhoto" type="file" accept="image/*" />
+            <label for="repRefPhoto">Kode Referral (Foto, maks. 2 MB)</label>
+            <input id="repRefPhoto" type="file" accept="image/*" />
+            <label for="repEstFile">E-Statement (File, maks. 2 MB)</label>
+            <input id="repEstFile" type="file" accept=".pdf,image/*,.doc,.docx" />
+          </div>
+          <div class="card">
+            <div class="row-flex" style="justify-content:space-between;align-items:center;">
+              <button type="button" class="btn" style="background:#fff;border:1px solid var(--gold);color:#b45309;padding:10px 18px;" onclick="salesRecapTab='rekap'; renderRoute();">← Cancel</button>
+              <button type="button" class="btn btn-purple" style="padding:10px 22px;" onclick="submitReport('${type}')">💾 Save</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // View: List / Rekap Laporan (sesuai tampilan Filter + Search + entries per page + Pagination + Tabel)
+      const allByType = reports.filter(r => normalizeSalesType(r.type) === type);
+      const q = (reportSearchQuery || '').trim().toLowerCase();
+      const filtered = allByType.filter(r => {
+        const d = r.date || '';
+        const matchDate = (!reportFilterStart || d >= reportFilterStart) && (!reportFilterEnd || d <= reportFilterEnd);
+        const matchSearch = !q || [r.salesName, r.salesUsername, r.customerName, r.accountNumber, r.status, r.date].some(v => String(v || '').toLowerCase().includes(q));
+        return matchDate && matchSearch;
+      });
+
+      const totalEntries = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalEntries / reportPageSize));
+      if (reportCurrentPage > totalPages) reportCurrentPage = totalPages;
+      if (reportCurrentPage < 1) reportCurrentPage = 1;
+      const startIdx = (reportCurrentPage - 1) * reportPageSize;
+      const pageItems = filtered.slice(startIdx, startIdx + reportPageSize);
+      const showFrom = totalEntries === 0 ? 0 : startIdx + 1;
+      const showTo = Math.min(totalEntries, startIdx + reportPageSize);
+
+      const dailyCounts = {};
+      allByType.forEach(r => {
+        const d = r.date || '-';
+        dailyCounts[d] = (dailyCounts[d] || 0) + 1;
+      });
+      const dailySummaryHtml = Object.keys(dailyCounts)
+        .sort((a, b) => b.localeCompare(a))
+        .map(d => `<span class="status-pill active" style="margin-right:6px;margin-bottom:6px;">${d}: <b>${dailyCounts[d]}</b></span>`)
+        .join('');
+
+      const paginationHtml = `
+        <div class="row-flex" style="justify-content:center;gap:6px;margin:10px 0;">
+          <button type="button" class="btn btn-ghost btn-sm" ${reportCurrentPage<=1?'disabled':''} onclick="reportCurrentPage=1; renderRoute();">«</button>
+          <button type="button" class="btn btn-ghost btn-sm" ${reportCurrentPage<=1?'disabled':''} onclick="reportCurrentPage--; renderRoute();">‹</button>
+          <span style="display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:32px;border:1px solid var(--border);border-radius:6px;background:#f8fafc;font-weight:700;font-size:13px;">${reportCurrentPage}</span>
+          <button type="button" class="btn btn-ghost btn-sm" ${reportCurrentPage>=totalPages?'disabled':''} onclick="reportCurrentPage++; renderRoute();">›</button>
+          <button type="button" class="btn btn-ghost btn-sm" ${reportCurrentPage>=totalPages?'disabled':''} onclick="reportCurrentPage=${totalPages}; renderRoute();">»</button>
+        </div>
+      `;
+
+      el.innerHTML = `
+        ${canSubmit ? `
+          <div class="card" style="text-align:center;">
+            <button type="button" class="btn btn-purple" style="width:100%;max-width:320px;padding:14px 20px;font-size:16px;letter-spacing:.5px;" onclick="salesRecapTab='form'; renderRoute();">INPUT REPORT</button>
+          </div>
+        ` : `
+          <div class="card">
+            <p style="font-size:13px;color:var(--muted);margin:0;">
+              ${isMgrPic ? 'Mode Pantau Manager/PIC: Anda dapat memantau seluruh laporan dan mengekspor ke Excel/CSV.' : (isTL ? 'Mode Pantau Team Leader: Anda dapat melihat laporan tim sesuai jabatan Anda.' : `Akun Anda tidak memiliki akses input untuk ${title}.`)}
+            </p>
+          </div>
+        `}
+
+        <div class="card">
+          <div style="font-weight:700;font-size:14px;margin-bottom:8px;">Filter</div>
+          <div class="period-bar">
+            <input type="date" value="${reportFilterStart}" onchange="reportFilterStart=this.value" />
+            <input type="date" value="${reportFilterEnd}" onchange="reportFilterEnd=this.value" />
+            <button type="button" style="background:#00b8c9;" onclick="reportCurrentPage=1; renderRoute();" title="Terapkan Filter">🔍</button>
+          </div>
+
+          <div class="row-flex" style="justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div style="font-size:13px;color:var(--muted);">
+              <a href="javascript:void(0)" onclick="navigate('dashboard')" style="color:var(--navy);text-decoration:underline;">Dashboard</a> / ${title}
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="exportReportsCsv()">Export Excel / CSV</button>
+          </div>
+
+          ${allByType.length ? `<div style="margin-bottom:10px;font-size:12px;color:var(--muted);"><b>Tracking Per Hari (Total: ${allByType.length}):</b><div style="margin-top:6px;">${dailySummaryHtml}</div></div>` : ''}
+
+          <input id="repSearchInput" type="text" placeholder="Search..." value="${reportSearchQuery.replace(/"/g, '&quot;')}" oninput="reportSearchQuery=this.value; reportCurrentPage=1;" onchange="renderRoute();" />
+
+          <div class="row-flex" style="justify-content:center;align-items:center;gap:6px;margin-bottom:8px;font-size:13px;">
+            <select style="width:auto;margin:0;padding:6px 10px;" onchange="reportPageSize=parseInt(this.value,10)||100; reportCurrentPage=1; renderRoute();">
+              <option value="10" ${reportPageSize===10?'selected':''}>10</option>
+              <option value="25" ${reportPageSize===25?'selected':''}>25</option>
+              <option value="50" ${reportPageSize===50?'selected':''}>50</option>
+              <option value="100" ${reportPageSize===100?'selected':''}>100</option>
+            </select>
+            <span>entries per page</span>
+          </div>
+
+          ${paginationHtml}
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Tanggal Laporan</th>
+                  <th>Sales</th>
+                  <th>Jenis</th>
+                  <th>Nama Nasabah</th>
+                  <th>No. Rekening</th>
+                  <th>Lampiran</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${pageItems.map((r, i) => `
+                  <tr>
+                    <td><b>${startIdx + i + 1}</b></td>
+                    <td>${r.date}</td>
+                    <td>${r.salesName || r.salesUsername}</td>
+                    <td>${formatSalesTypeLabel(r.type)}</td>
+                    <td>${r.customerName}</td>
+                    <td><b>${r.accountNumber}</b></td>
+                    <td>${[r.profilePhotoName, r.referralPhotoName, r.estatementName].filter(Boolean).join(', ') || '-'}</td>
+                    <td>${r.status}</td>
+                  </tr>
+                `).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--muted);">Belum ada laporan pada filter ini.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+
+          <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:10px;">
+            Showing ${showFrom} to ${showTo} of ${totalEntries} ${totalEntries === 1 ? 'entry' : 'entries'}
+          </div>
+          ${paginationHtml}
+        </div>
+      `;
+    }
+
+    async function submitReport(type) {
+      try {
+        const customerName = document.getElementById('repCustName').value.trim();
+        const accountNumber = document.getElementById('repAcctNum').value.trim();
+        if (!customerName || !accountNumber) return showToast('Lengkapi Nama Nasabah dan No. Rekening.');
+        const pPhoto = await readFileLimited(document.getElementById('repProfilePhoto'));
+        const rPhoto = await readFileLimited(document.getElementById('repRefPhoto'));
+        const eFile = await readFileLimited(document.getElementById('repEstFile'));
+
+        const today = new Date().toISOString().slice(0, 10);
+        const rec = {
+          id: 'REP-' + Date.now(),
+          date: today,
+          type,
+          salesUsername: currentUser.username,
+          salesName: currentUser.fullName,
+          customerName,
+          accountNumber,
+          profilePhotoName: pPhoto.name,
+          referralPhotoName: rPhoto.name,
+          estatementName: eFile.name,
+          status: 'Pending'
+        };
+        reports.unshift(rec);
+        saveJson(REPORTS_KEY, reports);
+        queueDriveSync(type === 'SPG_SPB' ? 'reports_voucher' : 'reports_gimmick', rec, 'id');
+        reportFilterStart = today;
+        reportFilterEnd = today;
+        reportCurrentPage = 1;
+        showToast('Laporan tersimpan.');
+        salesRecapTab = 'rekap';
+        renderRoute();
+      } catch (err) {
+        showToast(err.message || 'Gagal upload file.');
+      }
+    }
+
+    function exportReportsCsv() {
+      const visible = getVisibleReportsForUser(currentUser);
+      const headers = ['No.','ID','Tanggal','Jenis','Sales','Nama Nasabah','No. Rekening','Profil Nasabah','Kode Referral','E-Statement','Status'];
+      const lines = [headers.join(',')];
+      visible.forEach((r, i) => {
+        const row = [i + 1,r.id,r.date,formatSalesTypeLabel(r.type),r.salesName||r.salesUsername,r.customerName,r.accountNumber,r.profilePhotoName||'',r.referralPhotoName||'',r.estatementName||'',r.status]
+          .map(v => `"${String(v||'').replace(/"/g,'""')}"`);
+        lines.push(row.join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Portal_Sales_GMP_Report_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
+
+    function renderClaimPage(el) {
+      el.innerHTML = `
+        <h2 class="page-title">Report Claim</h2>
+        <div class="card">
+          <label>Nama Nasabah</label><input id="clCust" placeholder="Nama nasabah" />
+          <label>No. Rekening</label><input id="clAcct" placeholder="No. rekening" />
+          <label>Catatan Klaim</label><textarea id="clNote" rows="2"></textarea>
+          <button class="btn btn-primary" onclick="submitClaim()">Kirim Klaim</button>
+        </div>
+        <div class="card">
+          <table><thead><tr><th>Tanggal</th><th>Sales</th><th>Nasabah</th><th>No. Rekening</th><th>Catatan</th></tr></thead>
+          <tbody>${claims.map(c=>`<tr><td>${c.date}</td><td>${c.sales}</td><td>${c.customer}</td><td>${c.account}</td><td>${c.note}</td></tr>`).join('') || '<tr><td colspan="5">Belum ada klaim.</td></tr>'}</tbody></table>
+        </div>
+      `;
+    }
+    function submitClaim() {
+      const rec = {
+        id: 'CLM-' + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        sales: currentUser.fullName,
+        customer: document.getElementById('clCust').value.trim(),
+        account: document.getElementById('clAcct').value.trim(),
+        note: document.getElementById('clNote').value.trim()
+      };
+      if (!rec.customer || !rec.account) return showToast('Lengkapi nasabah & no. rekening.');
+      claims.unshift(rec);
+      saveJson(CLAIMS_KEY, claims);
+      queueDriveSync('claims', rec, 'id');
+      showToast('Klaim tersimpan.');
+      renderRoute();
+    }
+
+    function renderEligiblePage(el) {
+      const eligible = getVisibleReportsForUser(currentUser).filter(r => r.status === 'Eligible');
+      el.innerHTML = `
+        <h2 class="page-title">Lap. Eligible</h2>
+        <div class="card">
+          <table><thead><tr><th>Tanggal</th><th>Sales</th><th>Nama Nasabah</th><th>No. Rekening</th><th>Status</th></tr></thead>
+          <tbody>${eligible.map(r=>`<tr><td>${r.date}</td><td>${r.salesName||r.salesUsername}</td><td>${r.customerName}</td><td>${r.accountNumber}</td><td>${r.status}</td></tr>`).join('') || '<tr><td colspan="5">Belum ada data Eligible.</td></tr>'}</tbody></table>
+        </div>
+      `;
+    }
+
+    function renderTlStatusSales(el) {
+      if (!isOnlyTLRole(currentUser.role)) return renderDashboard(el);
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const subs = getSubordinateAccounts(currentUser);
+      const labelTim = isProjectTL(currentUser) ? 'SPG / SPB' : 'Sales';
+      const checkedInToday = subs.filter(s => attendance.some(a => a && a.date === todayStr && a.username === s.username)).length;
+
+      el.innerHTML = `
+        <h2 class="page-title">Status ${labelTim} (Tab TL)</h2>
+        <div class="card">
+          <div style="font-size:13px;color:var(--muted);">
+            Syarat Absen TL Hari Ini: minimal 1 ${labelTim} bawahan sudah absen.
+            <b>Terabsen hari ini: ${checkedInToday} / ${subs.length}</b>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Username</th>
+                  <th>Nama Lengkap</th>
+                  <th>Tipe</th>
+                  <th>Absen Hari Ini</th>
+                  <th>Status Akun</th>
+                  <th>Keterangan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${subs.map((s, idx) => {
+                  const st = s.status || 'Aktif';
+                  const runState = s.runStatus || 'RUNNING';
+                  const attToday = attendance.find(a => a && a.date === todayStr && a.username === s.username);
+                  return `<tr>
+                    <td>${idx + 1}</td>
+                    <td>${s.username}</td>
+                    <td><b>${s.fullName}</b></td>
+                    <td>${formatSalesTypeLabel(s.salesType)}</td>
+                    <td>${attToday ? `<span class="status-pill active">Hadir (${attToday.checkInTime})</span>` : '<span class="status-pill inactive">Belum Absen</span>'}</td>
+                    <td><span class="status-pill ${st==='Aktif'?'active':'inactive'}">${st}</span></td>
+                    <td>${runState}</td>
+                    <td>
+                      <div class="row-flex" style="gap:4px;">
+                        <button class="btn btn-gold btn-sm" onclick="tlUpdateSubordinateStatus('${s.username}', 'NOT_RUNNING')">Not Running</button>
+                        <button class="btn btn-danger btn-sm" onclick="tlUpdateSubordinateStatus('${s.username}', 'RESIGN')">Resign</button>
+                      </div>
+                    </td>
+                  </tr>`;
+                }).join('') || `<tr><td colspan="8">Belum ada ${labelTim} di bawah TL ini.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function tlUpdateSubordinateStatus(username, mode) {
+      if (!isOnlyTLRole(currentUser.role)) return showToast('Akses ditolak.');
+      const idx = accounts.findIndex(a => a.username === username);
+      if (idx < 0) return;
+      if (mode === 'NOT_RUNNING') {
+        accounts[idx].runStatus = 'NOT RUNNING';
+        accounts[idx].status = 'Aktif';
+        showToast(`Status ${accounts[idx].username} diubah menjadi NOT RUNNING.`);
+      } else if (mode === 'RESIGN') {
+        accounts[idx].runStatus = 'RESIGN / TIDAK AKTIF';
+        accounts[idx].status = 'Nonaktif';
+        showToast(`Status ${accounts[idx].username} diubah menjadi RESIGN / NON AKTIF.`);
+      }
+      saveJson(STORAGE_KEY, accounts);
+      queueDriveSync('accounts', accounts[idx], 'username');
+      renderRoute();
+    }
+
+    function renderPencapaian(el) {
+      el.innerHTML = `
+        <h2 class="page-title">Pencapaian</h2>
+        <div class="grid-2">
+          <div class="metric-card"><div class="metric-label">TOTAL AKUN</div><div class="metric-val">${accounts.length}</div></div>
+          <div class="metric-card"><div class="metric-label">TOTAL LAPORAN SALES</div><div class="metric-val">${reports.length}</div></div>
+        </div>
+      `;
+    }
+
+    function renderKelolaAkun(el) {
+      if (currentUser.role !== 'Administrator') return renderDashboard(el);
+      el.innerHTML = `
+        <h2 class="page-title">Kelola Akun</h2>
+        <div class="card">
+          <h3 style="margin-top:0;">Buat Akun Baru (Standar Otomatis: Mitra, Bank Kosong)</h3>
+          <label>Username</label><input id="newUser" placeholder="Username" />
+          <label>Password</label><input id="newPass" type="password" placeholder="Password" />
+          <label>Jenis Akun</label>
+          <select id="newRole">
+            <option value="Manager|MANAGER">Manager</option>
+            <option value="PIC|PIC">PIC</option>
+            <option value="Team Leader (Project)|TL_PROJECT">Team Leader (Project)</option>
+            <option value="Sales|SPG_SPB">SPG / SPB (Project)</option>
+            <option value="Sales|SALES">Sales</option>
+            <option value="Team Leader Basic|TL_BASIC">Team Leader Basic</option>
+          </select>
+          <label>Nama Lengkap</label><input id="newName" placeholder="Nama lengkap" />
+          <button class="btn btn-primary" onclick="createAccount()">Simpan Akun Baru</button>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Daftar Akun</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Username</th><th>Nama</th><th>Role</th><th>Tipe</th><th>Status</th><th>Aksi</th></tr>
+              </thead>
+              <tbody>
+                ${accounts.map(a => {
+                  const st = a.status || 'Aktif';
+                  const isSelf = a.username === currentUser.username;
+                  const toggleLabel = st === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan';
+                  const toggleClass = st === 'Aktif' ? 'btn-gold' : 'btn-primary';
+                  return `<tr>
+                    <td>${a.username}${isSelf ? ' <small style="color:var(--muted)">(Anda)</small>' : ''}</td>
+                    <td>${a.fullName}</td>
+                    <td>${a.role}</td>
+                    <td>${a.role === 'Administrator' ? 'ADMIN' : formatSalesTypeLabel(a.salesType)}</td>
+                    <td><span class="status-pill ${st==='Aktif'?'active':'inactive'}">${st}</span></td>
+                    <td>
+                      <div class="row-flex" style="gap:4px;">
+                        <button class="btn ${toggleClass} btn-sm" ${(isSelf || a.role === 'Administrator') ? 'disabled' : ''} onclick="toggleAccountStatus('${a.username}')">${toggleLabel}</button>
+                        ${a.role === 'Administrator'
+  ? '<span style="font-size:11px;font-weight:700;color:var(--muted);">Terkunci</span>'
+  : `<button class="btn btn-danger btn-sm" onclick="deleteAccount('${a.username}')">Hapus</button>`}
+                      </div>
+                    </td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function createAccount() {
+      const username = document.getElementById('newUser').value.trim();
+      const password = document.getElementById('newPass').value.trim();
+      const [role, salesType] = document.getElementById('newRole').value.split('|');
+      const fullName = document.getElementById('newName').value.trim();
+      if (!username || !password || !fullName) return showToast('Lengkapi semua field akun.');
+      if (accounts.some(a => a.username.toLowerCase() === username.toLowerCase())) return showToast('Username sudah dipakai.');
+
+      const acc = {
+        username, password, role, salesType, fullName,
+        email: '', channel: 'Mitra', bankName: '', accountHolder: '', accountNumber: '',
+        status: 'Aktif'
+      };
+      accounts.push(acc);
+      saveJson(STORAGE_KEY, accounts);
+      queueDriveSync('accounts', acc, 'username');
+      showToast('Akun baru dibuat dengan standar portal.');
+      renderRoute();
+    }
+
+    function countActiveAdmins() {
+      return accounts.filter(a => a.role === 'Administrator' && (a.status || 'Aktif') === 'Aktif').length;
+    }
+
+    function toggleAccountStatus(username) {
+      if (username === currentUser.username) return showToast('Tidak bisa menonaktifkan akun sendiri.');
+      const idx = accounts.findIndex(a => a.username === username);
+      if (idx < 0) return;
+      const target = accounts[idx];
+      if (target.role === 'Administrator') return showToast('Akun Administrator tidak dapat dinonaktifkan.');
+      const currentStatus = target.status || 'Aktif';
+      if (currentStatus === 'Aktif' && target.role === 'Administrator' && countActiveAdmins() <= 1) {
+        return showToast('Gagal: minimal harus ada 1 Administrator aktif.');
+      }
+      const nextStatus = currentStatus === 'Aktif' ? 'Nonaktif' : 'Aktif';
+      target.status = nextStatus;
+      saveJson(STORAGE_KEY, accounts);
+      queueDriveSync('accounts', target, 'username');
+      showToast(`Status akun ${target.username} diubah menjadi ${nextStatus}.`);
+      renderRoute();
+    }
+
+    function generateCaptchaCode(len = 6) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      for (let i = 0; i < len; i++) {
+        out += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return out;
+    }
+
+    function openDeleteCaptchaModal(username) {
+      const idx = accounts.findIndex(a => a.username === username);
+      if (idx < 0) return;
+      const target = accounts[idx];
+      if (target.role === 'Administrator') return showToast('Akun Administrator tidak bisa dihapus.');
+      const isSelf = username === currentUser.username;
+      const isLastAdmin = target.role === 'Administrator' && (target.status || 'Aktif') === 'Aktif' && countActiveAdmins() <= 1;
+
+      const repCount = reports.filter(r => r.salesUsername === username).length;
+      const attCount = attendance.filter(a => a.username === username).length;
+      const clmCount = claims.filter(c => c.sales === target.fullName).length;
+      const hasHistory = (repCount + attCount + clmCount) > 0;
+
+      pendingDeleteUsername = username;
+      pendingDeleteCaptcha = generateCaptchaCode(6);
+
+      const body = document.getElementById('deleteCaptchaBody');
+      body.innerHTML = `
+        <p style="font-size:13px;color:var(--text);margin-top:0;">
+          Anda akan menghapus <b>permanen</b> akun <b>${target.username}</b> (${target.fullName} • ${target.role}).
+        </p>
+        ${(isSelf || isLastAdmin) ? `
+          <div style="background:#fef3c7;border:1px solid #fde68a;color:#92400e;padding:10px 12px;border-radius:10px;font-size:12px;margin-bottom:12px;">
+            <b>Peringatan Akses:</b> ${isSelf ? 'Ini adalah akun yang sedang Anda gunakan.' : ''} ${isLastAdmin ? 'Ini adalah Administrator aktif terakhir.' : ''} Jika dihapus, Anda akan otomatis keluar ke halaman login.
+          </div>
+        ` : ''}
+        ${hasHistory ? `
+          <div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:10px 12px;border-radius:10px;font-size:12px;margin-bottom:12px;">
+            <b>Peringatan Riwayat:</b> Akun ini memiliki <b>${repCount}</b> laporan, <b>${attCount}</b> presensi, dan <b>${clmCount}</b> klaim.
+            Penghapusan permanen akan <b>menghapus seluruh absensi dan inputan laporan akun ini secara permanen</b>.
+          </div>
+        ` : ''}
+        <label>Kode Captcha Konfirmasi</label>
+        <div class="row-flex" style="margin-bottom:10px;">
+          <div id="captchaCodeDisplay" class="captcha-box">${pendingDeleteCaptcha}</div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="refreshDeleteCaptcha()">Ganti Kode</button>
+        </div>
+        <label for="deleteCaptchaInput">Ketik Ulang Kode Captcha</label>
+        <input id="deleteCaptchaInput" type="text" placeholder="Masukkan 6 karakter captcha" autocomplete="off" style="text-transform:uppercase;letter-spacing:2px;font-weight:700;" />
+        <div class="row-flex" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" onclick="closeDeleteCaptchaModal()">Batal</button>
+          <button type="button" class="btn btn-danger" onclick="confirmPermanentDeleteAccount()">Hapus Permanen</button>
+        </div>
+      `;
+      document.getElementById('deleteCaptchaModal').classList.remove('hidden');
+      setTimeout(() => {
+        const inp = document.getElementById('deleteCaptchaInput');
+        if (inp) inp.focus();
+      }, 50);
+    }
+
+    function refreshDeleteCaptcha() {
+      pendingDeleteCaptcha = generateCaptchaCode(6);
+      const disp = document.getElementById('captchaCodeDisplay');
+      if (disp) disp.textContent = pendingDeleteCaptcha;
+      const inp = document.getElementById('deleteCaptchaInput');
+      if (inp) { inp.value = ''; inp.focus(); }
+    }
+
+    function closeDeleteCaptchaModal() {
+      pendingDeleteUsername = null;
+      pendingDeleteCaptcha = '';
+      document.getElementById('deleteCaptchaModal').classList.add('hidden');
+    }
+
+    function confirmPermanentDeleteAccount() {
+      const username = pendingDeleteUsername;
+      if (!username) return;
+      const inp = document.getElementById('deleteCaptchaInput');
+      const typed = (inp ? inp.value : '').trim().toUpperCase();
+      if (!typed || typed !== pendingDeleteCaptcha) {
+        showToast('Kode captcha tidak sesuai. Coba lagi.');
+        refreshDeleteCaptcha();
+        return;
+      }
+
+      const idx = accounts.findIndex(a => a.username === username);
+      if (idx < 0) return closeDeleteCaptchaModal();
+      const target = accounts[idx];
+      if (target.role === 'Administrator') {
+        closeDeleteCaptchaModal();
+        return showToast('Akun Administrator tidak bisa dihapus.');
+      }
+
+      const isSelf = target.username === currentUser.username;
+      const deletedAtt = attendance.filter(a => a && a.username === target.username);
+      attendance = attendance.filter(a => a && a.username !== target.username);
+      saveJson(ATTENDANCE_KEY, attendance);
+      deletedAtt.forEach(att => {
+        if (att && att.id) {
+          queueDriveSync('attendance', { id: att.id, username: target.username, deleted: true }, 'id');
+        }
+      });
+
+      const deletedRep = reports.filter(r => r && r.salesUsername === target.username);
+      reports = reports.filter(r => r && r.salesUsername !== target.username);
+      saveJson(REPORTS_KEY, reports);
+      deletedRep.forEach(rep => {
+        if (rep && rep.id) {
+          const sheetName = normalizeSalesType(rep.type) === 'SPG_SPB' ? 'reports_voucher' : 'reports_gimmick';
+          queueDriveSync(sheetName, { id: rep.id, salesUsername: target.username, deleted: true }, 'id');
+        }
+      });
+
+      accounts.splice(idx, 1);
+      saveJson(STORAGE_KEY, accounts);
+      queueDriveSync('accounts', { username: target.username, deleted: true, status: 'Dihapus' }, 'username');
+      closeDeleteCaptchaModal();
+      showToast(`Akun ${target.username}, ${deletedAtt.length} absensi, dan ${deletedRep.length} inputan laporannya berhasil dihapus permanen.`);
+      if (isSelf) {
+        handleLogout();
+      } else {
+        renderRoute();
+      }
+    }
+
+    function deleteAccount(username) {
+      openDeleteCaptchaModal(username);
+    }
+
+    function renderEditUsers(el) {
+      const acc = accounts.find(a => a.username === currentUser.username) || currentUser;
+      const active = getActiveAttendance(currentUser.username);
+      const elapsed = active ? Math.floor((Date.now() - active.checkInTs) / 1000) : 0;
+
+      el.innerHTML = `
+        <h2 class="page-title">Dashboard / Edit Users</h2>
+        <div class="grid-2">
+          <div class="card" style="text-align:center;">
+            <div class="avatar-lg">${(acc.fullName || 'U').slice(0,1).toUpperCase()}</div>
+            <h3 style="margin:0;">${acc.fullName.toUpperCase()}</h3>
+            <div style="color:var(--muted);font-size:13px;">${acc.role}</div>
+            <div style="font-size:13px;margin:4px 0;">${acc.email || '-'}</div>
+            <div style="font-weight:700;margin-bottom:10px;">Channel : Mitra</div>
+            <table class="info-table" style="text-align:left;margin-bottom:12px;">
+              <tr><td>Nama Rekening</td><td>: ${acc.accountHolder || '-'}</td></tr>
+              <tr><td>Nomor Rekening</td><td>: ${acc.accountNumber || '-'}</td></tr>
+              <tr><td>Nama Bank</td><td>: ${acc.bankName || '-'}</td></tr>
+            </table>
+            <div class="row-flex" style="justify-content:center;">
+              <button class="btn ${profileTab==='profile'?'btn-primary':'btn-ghost'}" onclick="profileTab='profile'; renderRoute();">Profile</button>
+              <button class="btn ${profileTab==='bank'?'btn-primary':'btn-ghost'}" onclick="profileTab='bank'; renderRoute();">Rekening Asuransi</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0;">Durasi Kerja</h3>
+            <div id="profileLiveTimer" class="timer-box">${formatDuration(elapsed)}</div>
+            <p style="font-size:13px;color:var(--muted);">Status: ${active ? 'Aktif (Min. 4 jam untuk Presensi Keluar)' : 'Belum Check In'}</p>
+            <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
+            <h3 style="margin-top:0;">${profileTab === 'profile' ? 'Edit Profil' : 'Edit Rekening Mandiri'}</h3>
+            <label>Email</label><input id="edEmail" type="email" value="${acc.email || ''}" />
+            <label>Nama Rekening</label><input id="edHolder" value="${acc.accountHolder || ''}" />
+            <label>Nomor Rekening</label><input id="edNumber" value="${acc.accountNumber || ''}" />
+            <label>Nama Bank</label><input id="edBank" value="${acc.bankName || ''}" />
+            <button class="btn btn-primary" onclick="saveProfileSelf()">Simpan Profil</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveProfileSelf() {
+      const idx = accounts.findIndex(a => a.username === currentUser.username);
+      if (idx < 0) return;
+      accounts[idx].email = document.getElementById('edEmail').value.trim();
+      accounts[idx].accountHolder = document.getElementById('edHolder').value.trim();
+      accounts[idx].accountNumber = document.getElementById('edNumber').value.trim();
+      accounts[idx].bankName = document.getElementById('edBank').value.trim();
+      currentUser = { ...accounts[idx] };
+      saveJson(STORAGE_KEY, accounts);
+      saveJson(SESSION_KEY, currentUser);
+      queueDriveSync('accounts', accounts[idx], 'username');
+      showToast('Profil tersimpan.');
+      renderRoute();
+    }
+
+    function updateDrivePill() {
+      const pill = document.getElementById('driveStatusPill');
+      const queue = loadJson(DRIVE_SYNC_CONFIG.queueKey, []);
+      if (!DRIVE_SYNC_CONFIG.endpoint) {
+        pill.textContent = 'Drive: Belum Dikonfigurasi (Cache Lokal)';
+        pill.className = 'sync-pill offline';
+        return;
+      }
+      if (queue.length > 0) {
+        pill.textContent = `Drive: Antrean (${queue.length})`;
+        pill.className = 'sync-pill offline';
+      } else {
+        pill.textContent = 'Drive: Autosave Aktif';
+        pill.className = 'sync-pill';
+      }
+    }
+
+    function queueDriveSync(sheet, row, keyField = 'id') {
+      const queue = loadJson(DRIVE_SYNC_CONFIG.queueKey, []);
+      queue.push({ action: 'upsert', sheet, row, keyField });
+      saveJson(DRIVE_SYNC_CONFIG.queueKey, queue);
+      updateDrivePill();
+      if (DRIVE_SYNC_CONFIG.endpoint) syncDriveNow();
+    }
+
+    async function syncDriveNow() {
+      if (!DRIVE_SYNC_CONFIG.endpoint) return showToast('Isi DRIVE_SYNC_CONFIG.endpoint dulu untuk autosave Drive.');
+      const queue = loadJson(DRIVE_SYNC_CONFIG.queueKey, []);
+      const remaining = [];
+      for (const item of queue) {
+        try {
+          const res = await fetch(DRIVE_SYNC_CONFIG.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(item)
+          });
+          const json = await res.json();
+          if (!json.ok) remaining.push(item);
+        } catch (_) {
+          remaining.push(item);
+        }
+      }
+      saveJson(DRIVE_SYNC_CONFIG.queueKey, remaining);
+      updateDrivePill();
+      showToast(remaining.length ? 'Sebagian data masih di antrean.' : 'Sinkronisasi Google Drive selesai.');
+    }
+
+    async function pullDriveOnLoad() {
+      if (!DRIVE_SYNC_CONFIG.endpoint) return;
+      try {
+        const res = await fetch(DRIVE_SYNC_CONFIG.endpoint, { method: 'GET' });
+        const json = await res.json();
+        if (!json.ok || !json.data) return;
+        if (Array.isArray(json.data.accounts) && json.data.accounts.length) {
+          accounts = json.data.accounts;
+          saveJson(STORAGE_KEY, accounts);
+        }
+        if (Array.isArray(json.data.attendance)) {
+          attendance = json.data.attendance;
+          saveJson(ATTENDANCE_KEY, attendance);
+        }
+        if (Array.isArray(json.data.claims)) {
+          claims = json.data.claims;
+          saveJson(CLAIMS_KEY, claims);
+        }
+        const combinedReports = []
+          .concat(Array.isArray(json.data.reports_gimmick) ? json.data.reports_gimmick : [])
+          .concat(Array.isArray(json.data.reports_voucher) ? json.data.reports_voucher : []);
+        if (combinedReports.length) {
+          reports = combinedReports;
+          saveJson(REPORTS_KEY, reports);
+        }
+        if (currentUser) renderRoute();
+        updateDrivePill();
+      } catch (_) {}
+    }
+
+    setInterval(() => {
+      const autoChanged = autoCheckoutExpiredAttendance();
+      if (!currentUser) return;
+      if (autoChanged && currentRoute === 'presensi') renderRoute();
+      const active = getActiveAttendance(currentUser.username);
+      if (!active) return;
+      const elapsed = Math.floor((Date.now() - active.checkInTs) / 1000);
+      const formatted = formatDuration(elapsed);
+      ['modalLiveTimer', 'pageLiveTimer', 'profileLiveTimer'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = formatted;
+      });
+    }, 1000);
+
+    autoCheckoutExpiredAttendance();
+    if (currentUser) {
+      enterApp();
+    }
+    pullDriveOnLoad();
+  </script>
+</body>
+</html>
