@@ -2226,6 +2226,19 @@
       enterApp();
     }
     pullDriveOnLoad();
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwOKbO_eOFYbexWdPdCTQL1E_fMhvX1iTOEFTFtuaM1zT4rDuuhV3MjTc8OFVZ-qBLe/exec';
+
+async function postToAppsScript(payload) {
+  const res = await fetch(WEB_APP_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+  const json = await res.json();
+  if (!json.ok) throw new Error(json.error || 'Sinkronisasi gagal');
+  return json.result;
+}
+
   </script>
 </body>
 </html>
